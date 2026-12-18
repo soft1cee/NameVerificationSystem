@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Name Verify | Smart Verification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+:root{--bg:#0b1020;--panel:#111a2e;--panel2:#172239;--line:#26344f;--text:#edf3ff;--muted:#91a0bb;--blue:#6ea8fe;--green:#35c98a;--red:#ff6b78;--amber:#f5b942}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#182b4d 0,transparent 40%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+.app{display:flex;min-height:100vh}.side{width:245px;background:#0c1425;border-right:1px solid var(--line);padding:28px 18px;flex-shrink:0}.brand{font-size:19px;font-weight:800;letter-spacing:1px;margin:0 0 6px}.brand span{color:var(--blue)}.sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:38px}.nav{display:grid;gap:8px}.nav button{border:0;background:transparent;color:var(--muted);padding:13px 14px;text-align:left;border-radius:10px;font:600 13px Inter;cursor:pointer}.nav button.active,.nav button:hover{background:#1b2a45;color:white}.nav b{display:inline-block;width:28px;color:var(--blue)}.sidefoot{position:absolute;bottom:24px;color:#71809b;font-size:11px}.main{flex:1;padding:34px;max-width:1500px;margin:auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.eyebrow{color:var(--blue);font-size:11px;font-weight:700;letter-spacing:2px}.top h1{font-size:26px;margin:7px 0 0}.pill{background:#172d42;color:#79d9b0;border:1px solid #24513f;padding:8px 12px;border-radius:30px;font-size:11px}
+.page{display:none}.page.active{display:block}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}.card,.panel{background:linear-gradient(145deg,#141f35,#10192b);border:1px solid var(--line);border-radius:15px;padding:20px}.card .label{font-size:12px;color:var(--muted)}.card .value{font-size:30px;font-weight:800;margin:12px 0 4px}.card .hint{font-size:11px;color:#71809b}.panel{margin-bottom:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel h3{margin:0;font-size:15px}.btn{border:0;border-radius:9px;padding:11px 15px;background:#3978df;color:white;font-weight:700;font-size:12px;cursor:pointer}.btn:hover{filter:brightness(1.1)}.btn.secondary{background:#24334d;color:#dce8ff}.btn.danger{background:#482632;color:#ffb4bd}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,textarea{background:#0b1425;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:12px;font:13px Inter;outline:none}input:focus,textarea:focus{border-color:var(--blue)}.field{display:flex;gap:9px}.field input{flex:1;min-width:0}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:var(--muted);font-weight:600;padding:12px;border-bottom:1px solid var(--line)}td{padding:13px 12px;border-bottom:1px solid #202c43}tr:last-child td{border:0}.status{font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px;display:inline-block}.FOUND{background:#153d32;color:#63e0a8}.MISSING{background:#48232d;color:#ff8793}.REVIEW{background:#47391d;color:#ffd16c}
+.drop{border:1px dashed #49638d;background:#0d192d;border-radius:13px;padding:28px;text-align:center}.drop input{display:none}.drop label{cursor:pointer}.preview{max-width:100%;max-height:300px;border-radius:9px;margin-top:14px}.progress{height:7px;background:#25324a;border-radius:10px;overflow:hidden;margin-top:12px}.progress div{height:100%;width:0;background:var(--blue);transition:width .2s}.notice{padding:12px;border-radius:9px;background:#152a40;color:#a9c9ff;font-size:12px;margin:12px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:15px}.empty{text-align:center;padding:30px;color:var(--muted);font-size:13px}.small{font-size:11px;color:var(--muted)}.actions{display:flex;gap:7px}.actions button{padding:7px 9px;font-size:10px}.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.resultbox{background:#0c1728;border:1px solid var(--line);padding:13px;border-radius:10px}.resultbox strong{display:block;font-size:22px;margin-top:5px}
+@media(max-width:900px){.side{width:190px}.main{padding:22px}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.app{display:block}.side{width:100%;padding:17px;position:static}.sub{margin-bottom:15px}.nav{grid-template-columns:repeat(3,1fr)}.nav button{padding:10px 6px;font-size:11px}.sidefoot{display:none}.main{padding:17px}.top h1{font-size:21px}.cards{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.panel{overflow:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand">NAME <span>VERIFY</span></div><div class="sub">SMART VERIFICATION SYSTEM</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><b>▦</b>Dashboard</button>
+    <button data-page="members"><b>♙</b>Members</button>
+    <button data-page="scan"><b>⌗</b>Scan Image</button>
+    <button data-page="history"><b>◷</b>Scan History</button>
+  </nav>
+  <div class="sidefoot">LOCAL DEVELOPMENT • v1.0</div>
+</aside>
+<main class="main">
+  <header class="top"><div><div class="eyebrow">OVERVIEW / WORKSPACE</div><h1 id="pageTitle">Dashboard</h1></div><div class="pill">● SYSTEM ONLINE</div></header>
+
+  <section class="page active" id="dashboard">
+    <div class="cards">
+      <div class="card"><div class="label">MASTER MEMBERS</div><div class="value" id="dashMembers">0</div><div class="hint">Active names in database</div></div>
+      <div class="card"><div class="label">TOTAL SCANS</div><div class="value" id="dashScans">0</div><div class="hint">Saved scan sessions</div></div>
+      <div class="card"><div class="label">LAST FOUND</div><div class="value" id="dashFound">—</div><div class="hint">Found in latest scan</div></div>
+      <div class="card"><div class="label">LAST MISSING</div><div class="value" id="dashMissing">—</div><div class="hint">Not detected in latest scan</div></div>
+    </div>
+    <div class="panel"><div class="panelhead"><h3>Recent scan activity</h3><button class="btn secondary" onclick="showPage('history')">View history →</button></div><div id="recentScans" class="empty">No scans yet. Upload a screenshot to get started.</div></div>
+    <div class="notice">Getting started: add your master list in Members, then open Scan Image and upload a screenshot containing names.</div>
+  </section>
+
+  <section class="page" id="members">
+    <div class="panel">
+      <div class="panelhead"><div><h3>Master member list</h3><div class="small">Names used as the reference list for every scan.</div></div><span class="pill" id="memberCount">0 MEMBERS</span></div>
+      <form class="field" id="addForm"><input id="newName" placeholder="Enter full name, e.g. Alex Morgan" required maxlength="200"><button class="btn">+ Add member</button></form>
+      <details style="margin-top:14px"><summary class="small" style="cursor:pointer">Import multiple names at once</summary><textarea id="bulkNames" style="width:100%;height:110px;margin-top:10px" placeholder="Paste one name per line&#10;Alex Morgan&#10;Jordan Lee&#10;Taylor Smith"></textarea><div style="margin-top:8px"><button class="btn secondary" onclick="bulkAdd()">Import names</button></div></details>
+      <div style="height:14px"></div><div class="field"><input id="memberSearch" placeholder="Search names..." oninput="renderMembers()"></div>
+      <div style="height:12px"></div>
+      <div id="memberTable"></div>
+    </div>
+  </section>
+
+  <section class="page" id="scan">
+    <div class="split">
+      <div class="panel">
+        <div class="panelhead"><h3>Upload screenshot</h3><span class="pill">OCR / ENGLISH</span></div>
+        <div class="drop"><label for="imageFile"><div style="font-size:30px">▧</div><strong>Choose screenshot</strong><p class="small">PNG, JPG or WEBP • up to 15 MB</p><button class="btn secondary" type="button" onclick="document.getElementById('imageFile').click()">Browse image</button></label><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
+        <img id="preview" class="preview" style="display:none">
+        <div id="ocrStatus" class="small" style="margin-top:12px">Waiting for an image.</div><div class="progress"><div id="ocrProgress"></div></div>
+        <div style="height:14px"></div><button class="btn" id="scanBtn" disabled onclick="runOCR()">Start OCR & Compare</button>
+        <div class="notice">OCR runs in your browser using Tesseract.js. An internet connection is required the first time to load the OCR engine and English language data.</div>
+      </div>
+      <div class="panel">
+        <div class="panelhead"><h3>Detected text</h3><span class="small">Editable before matching</span></div>
+        <textarea id="detectedText" style="width:100%;height:260px;resize:vertical" placeholder="OCR results will appear here. You can also paste or edit names manually, one name per line."></textarea>
+        <div class="small" style="margin-top:8px">Tip: remove headings, page numbers or other text that is not a person's name.</div>
+        <div style="height:13px"></div><button class="btn" onclick="compareNames()">Compare against master list</button>
+      </div>
+    </div>
+    <div class="panel" id="scanOutput" style="display:none"><div class="panelhead"><h3>Comparison result</h3><span class="pill" id="scanLabel">SAVED</span></div><div id="scanSummary"></div><div id="scanResults"></div></div>
+  </section>
+
+  <section class="page" id="history">
+    <div class="panel"><div class="panelhead"><div><h3>Scan history</h3><div class="small">Every scan is saved as a separate session.</div></div><button class="btn secondary" onclick="loadHistory()">↻ Refresh</button></div><div id="historyTable" class="empty">Loading history...</div></div>
+    <div class="panel" id="historyDetail" style="display:none"><div class="panelhead"><h3 id="historyTitle">Scan details</h3></div><div id="historySummary"></div><div id="historyResults"></div></div>
+  </section>
+</main>
+</div>
+<script>
+let members=[], selectedFile=null, latestSession=null;
+const $=id=>document.getElementById(id);
+async function api(url,options={}) {
+  const response=await fetch('/api'+url,{headers:{'Content-Type':'application/json',...(options.headers||{})},...options});
+  if(!response.ok){let msg='Request failed';try{const e=await response.json();msg=e.message||e.error||msg}catch{}throw new Error(msg)}
+  if(response.status===204)return null;return response.json();
+}
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  $('pageTitle').textContent=({dashboard:'Dashboard',members:'Member Management',scan:'Scan Image',history:'Scan History'})[page];
+  if(page==='dashboard')loadDashboard();if(page==='members')loadMembers();if(page==='history')loadHistory();
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadMembers(){members=await api('/members');renderMembers();$('dashMembers').textContent=members.length}
+function renderMembers(){
+  const q=($('memberSearch')?.value||'').toLowerCase();
+  const rows=members.filter(m=>m.fullName.toLowerCase().includes(q));
+  $('memberCount').textContent=members.length+' MEMBERS';
+  $('memberTable').innerHTML=rows.length?`<table><thead><tr><th>#</th><th>FULL NAME</th><th>ACTION</th></tr></thead><tbody>${rows.map(m=>`<tr><td>${m.id}</td><td>${esc(m.fullName)}</td><td><div class="actions"><button class="btn secondary" onclick="editMember(${m.id})">Edit</button><button class="btn danger" onclick="deleteMember(${m.id})">Delete</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No members found. Add your first name above.</div>';
+}
+$('addForm').addEventListener('submit',async e=>{e.preventDefault();try{await api('/members',{method:'POST',body:JSON.stringify({fullName:$('newName').value})});$('newName').value='';await loadMembers();loadDashboard()}catch(e){alert(e.message)}});
+async function bulkAdd(){const names=$('bulkNames').value;if(!names.trim()){alert('Paste one or more names first.');return}try{const r=await api('/members/bulk',{method:'POST',body:JSON.stringify({names})});alert(`Imported ${r.added} names. Skipped ${r.skipped} duplicates.`);$('bulkNames').value='';await loadMembers();loadDashboard()}catch(e){alert(e.message)}}
+async function editMember(id){const m=members.find(x=>x.id===id);const name=prompt('Edit full name:',m.fullName);if(name===null)return;try{await api('/members/'+id,{method:'PUT',body:JSON.stringify({fullName:name})});await loadMembers()}catch(e){alert(e.message)}}
+async function deleteMember(id){const m=members.find(x=>x.id===id);if(!confirm('Delete '+m.fullName+'? Historical scan records will remain.'))return;try{await api('/members/'+id,{method:'DELETE'});await loadMembers();loadDashboard()}catch(e){alert(e.message)}}
+$('imageFile').addEventListener('change',e=>{selectedFile=e.target.files[0];if(!selectedFile)return;if(selectedFile.size>15*1024*1024){alert('Image must be smaller than 15 MB');selectedFile=null;return}const reader=new FileReader();reader.onload=ev=>{$('preview').src=ev.target.result;$('preview').style.display='block'};reader.readAsDataURL(selectedFile);$('scanBtn').disabled=false;$('ocrStatus').textContent=selectedFile.name+' selected.'});
+async function runOCR(){
+ if(!selectedFile){alert('Choose an image first');return}
+ if(!window.Tesseract){alert('OCR library did not load. Check your internet connection and refresh.');return}
+ $('scanBtn').disabled=true;$('ocrStatus').textContent='Initializing OCR engine...';$('ocrProgress').style.width='0%';
+ try{
+  const result=await Tesseract.recognize(selectedFile,'eng',{logger:m=>{if(m.status){$('ocrStatus').textContent=m.status+(m.progress!==undefined?' '+Math.round(m.progress*100)+'%':'');if(m.progress!==undefined)$('ocrProgress').style.width=(m.progress*100)+'%'}}});
+  const lines=result.data.text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  $('detectedText').value=lines.join('\n');$('ocrStatus').textContent='OCR complete. Review the extracted text, then compare.';$('ocrProgress').style.width='100%';
+ }catch(e){alert('OCR error: '+e.message);$('ocrStatus').textContent='OCR failed.'}
+ finally{$('scanBtn').disabled=false}
+}
+async function compareNames(){
+ const names=$('detectedText').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ if(!names.length){alert('No detected names. Run OCR or paste names first.');return}
+ if(!members.length){alert('Add master names before comparing.');showPage('members');return}
+ try{
+  const result=await api('/scan',{method:'POST',body:JSON.stringify({imageName:selectedFile?.name||'Manual text input',detectedNames:names})});
+  latestSession=result;renderSession(result,'scanSummary','scanResults');$('scanOutput').style.display='block';$('scanOutput').scrollIntoView({behavior:'smooth'});
+  loadDashboard();loadHistory();
+ }catch(e){alert(e.message)}
+}
+function renderSession(s,summaryId,resultsId){
+ $(summaryId).innerHTML=`<div class="resultgrid"><div class="resultbox"><span class="small">FOUND</span><strong style="color:var(--green)">${s.totalFound}</strong></div><div class="resultbox"><span class="small">MISSING</span><strong style="color:var(--red)">${s.totalMissing}</strong></div><div class="resultbox"><span class="small">REVIEW</span><strong style="color:var(--amber)">${s.totalReview}</strong></div></div><div class="small">Session #${s.id} • ${new Date(s.scanDate).toLocaleString()} • ${esc(s.imageName||'')}</div>`;
+ $(resultsId).innerHTML=`<table><thead><tr><th>MASTER NAME</th><th>DETECTED TEXT</th><th>STATUS</th><th>MATCH</th></tr></thead><tbody>${s.results.map(r=>`<tr><td>${esc(r.expectedName)}</td><td>${esc(r.detectedName||'—')}</td><td><span class="status ${r.status}">${r.status}</span></td><td>${Math.round((r.confidence||0)*100)}%</td></tr>`).join('')}</tbody></table>`;
+}
+async function loadDashboard(){
+ try{const [ms,hs]=await Promise.all([api('/members'),api('/history')]);$('dashMembers').textContent=ms.length;$('dashScans').textContent=hs.length;
+ if(hs.length){$('dashFound').textContent=hs[0].totalFound;$('dashMissing').textContent=hs[0].totalMissing;$('recentScans').innerHTML=historyRows(hs.slice(0,5),false)}else{$('dashFound').textContent='—';$('dashMissing').textContent='—';$('recentScans').innerHTML='<div class="empty">No scans yet.</div>'}
+ }catch(e){console.error(e)}
+}
+function historyRows(rows,withAction=true){return `<table><thead><tr><th>SESSION</th><th>DATE</th><th>FOUND</th><th>MISSING</th><th>REVIEW</th>${withAction?'<th></th>':''}</tr></thead><tbody>${rows.map(s=>`<tr><td>#${s.id}</td><td>${new Date(s.scanDate).toLocaleString()}</td><td style="color:var(--green)">${s.totalFound}</td><td style="color:var(--red)">${s.totalMissing}</td><td style="color:var(--amber)">${s.totalReview}</td>${withAction?`<td><button class="btn secondary" onclick="viewHistory(${s.id})">View</button></td>`:''}</tr>`).join('')}</tbody></table>`}
+async function loadHistory(){try{const hs=await api('/history');$('historyTable').innerHTML=hs.length?historyRows(hs,true):'<div class="empty">No scan history yet.</div>'}catch(e){$('historyTable').textContent=e.message}}
+async function viewHistory(id){try{const s=await api('/history/'+id);$('historyDetail').style.display='block';$('historyTitle').textContent='Scan session #'+id;renderSession(s,'historySummary','historyResults');$('historyDetail').scrollIntoView({behavior:'smooth'});}catch(e){alert(e.message)}}
+loadMembers().then(loadDashboard);
+</script>
+</body></html>

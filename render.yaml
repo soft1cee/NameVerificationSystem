@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: name-verification-system
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: H2_CONSOLE_ENABLED
+        value: "false"
+    disk:
+      name: nameverify-data
+      mountPath: /var/data
+      sizeGB: 1
